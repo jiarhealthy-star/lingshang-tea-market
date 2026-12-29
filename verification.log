@@ -1,0 +1,12 @@
+LG calendar 7 traded 7 +3.66% 136.70 130.30 6662
+LG calendar 14 traded 13 +4.94% 136.70 128.10 12912
+LG calendar 28 traded 26 +6.83% 136.70 125.00 29828
+TH calendar 7 traded 6 -1.71% 164.70 159.00 7256
+TH calendar 14 traded 13 -4.46% 171.10 159.00 13099
+TH calendar 28 traded 26 -2.78% 171.10 159.00 28827
+YQ calendar 7 traded 5 -1.21% 99.80 93.80 6368
+YQ calendar 14 traded 11 +0.62% 101.40 93.80 12508
+YQ calendar 28 traded 23 +7.85% 101.40 89.50 27596
+LG 10/15 MA5 129.78 10/21 MA5 131.00
+10/14 close +0.10 outside 14-day window => first MA5 129.80 same interval totals
+PASS 9 windows 147 rows

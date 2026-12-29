@@ -1,0 +1,54 @@
+{
+  "browser": "159.0.4402.78",
+  "node": "v24.21.0",
+  "offline": true,
+  "views": [
+    1440,
+    390,
+    320,
+    768,
+    1024
+  ],
+  "rows": 735,
+  "downloaded": 294,
+  "scenarios": [
+    {
+      "w": 1440,
+      "pinned": "2026.10.18",
+      "ma5": true,
+      "break": true,
+      "download": true
+    },
+    {
+      "w": 390,
+      "pinned": "2026.10.18",
+      "ma5": true,
+      "break": true,
+      "download": true
+    },
+    {
+      "w": 320,
+      "pinned": "2026.10.18",
+      "ma5": true,
+      "break": true,
+      "download": false
+    },
+    {
+      "w": 768,
+      "pinned": "2026.10.18",
+      "ma5": true,
+      "break": true,
+      "download": false
+    },
+    {
+      "w": 1024,
+      "pinned": "2026.10.18",
+      "ma5": true,
+      "break": true,
+      "download": false
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "changed": "129.80"
+}

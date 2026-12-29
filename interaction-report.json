@@ -1,0 +1,54 @@
+{
+  "node": "v24.21.0",
+  "offline": true,
+  "errors": [],
+  "external": [],
+  "layout": [
+    320,
+    360,
+    390,
+    480,
+    640,
+    641,
+    768,
+    900,
+    920,
+    921,
+    1024,
+    1120,
+    1171,
+    1280,
+    1366,
+    1440,
+    1920
+  ],
+  "touch": [
+    {
+      "width": 320,
+      "emulated": true,
+      "sticky": true
+    },
+    {
+      "width": 390,
+      "emulated": true,
+      "sticky": true
+    }
+  ],
+  "checks": [
+    "V1/Q1/Q2 cards, trading days and interval summary",
+    "V4/V5/F2 line gaps, volumes, 13 candle bodies and wicks, all three colors, MA state",
+    "F1/F5/Q5/Q6/Q7 switch windows, closed endpoints, keyboard bounds, reset",
+    "Q3/Q4/F4/F6 quote panel, calendar, trading history and dialog",
+    "F3 hover, click-to-lock, pointer exit and reset",
+    "V2/V3 desktop and responsive boundary checks, 3 windows per width"
+  ],
+  "engine": "159.0.4402.78",
+  "activity": {
+    "burst": 1,
+    "redundant": 0,
+    "idle": 0,
+    "background": 0,
+    "rebuilds": 0,
+    "visibility": "simulated"
+  }
+}

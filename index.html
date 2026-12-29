@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>岭上茶市 · 原叶行情</title>
+  <link rel="stylesheet" href="market.css">
+</head>
+<body>
+<header>
+  <div class="head wrap">
+    <div class="brand">
+      <svg width="41" height="41" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="12" fill="#123f32"/>
+        <path d="M6 29 16.5 13 27 29M17 29 26 17 35 29M26 8Q34 6 35 12Q28 14 26 8Z" fill="none" stroke="#d9edac" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="9" cy="11" r="2.5" fill="#ffcf84"/>
+      </svg>
+      岭上茶市
+    </div>
+    <span class="headliner">原叶行情</span>
+    <div class="note"><i aria-hidden="true"></i>模拟收盘<span id="asOf"></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>行情概览</h1>
+    <div class="periodLabel"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span id="period"></span></div>
+  </section>
+  <section id="codes" aria-label="选择茶品"></section>
+  <div class="grid">
+    <section class="panel graph" aria-labelledby="instrument">
+      <div class="toolbar">
+        <div class="chartTitle"><h2 id="instrument"></h2><span>元 / 公斤</span></div>
+        <div class="seg" id="periods" role="group" aria-label="统计区间">
+          <button data-len="7">7 日</button>
+          <button data-len="14">14 日</button>
+          <button data-len="28">28 日</button>
+        </div>
+      </div>
+      <div class="modes">
+        <div class="seg" id="modes" role="group" aria-label="图表类型">
+          <button id="line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-7 4 3 8-10M3 21h18"/></svg>收盘线</button>
+          <button id="kline"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="5" height="10" rx="1"/><path d="M6.5 3v4m0 10v4M17 2v3m0 9v4"/><rect x="14.5" y="5" width="5" height="9" rx="1"/></svg>日 K</button>
+        </div>
+        <button id="average" aria-pressed="true" title="显示或隐藏最近 5 个成交日的均线"><i></i>5 日均线</button>
+        <span class="legend"><i></i>休市</span>
+      </div>
+      <div id="chart" role="slider" tabindex="0" aria-valuemin="1" aria-label="选择行情日期，左右方向键逐日移动" aria-describedby="help"></div>
+      <div class="strip" id="stats"></div>
+      <div class="under">
+        <p id="help"><span class="deskHelp">悬停预览，点击锁定。用 ← → 切换日期，按 Esc 回到最新。</span><span class="touchHelp">点按图表选日，查看单日报价。</span></p>
+        <button id="info"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg>计算口径</button>
+      </div>
+    </section>
+    <aside class="panel ticket" aria-labelledby="ticketHeading">
+      <div class="ticketTitle"><h2 id="ticketHeading">单日报价</h2><button id="reset"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>回到最新</button></div>
+      <div class="dateRow">
+        <button id="prev" aria-label="前一天"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <strong id="date"></strong>
+        <button id="next" aria-label="后一天"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="priceBlock">
+        <span id="pin"></span>
+        <div id="price"></div>
+        <div id="dayChange"></div>
+      </div>
+      <dl id="quote"></dl>
+      <p id="quoteNote"></p>
+      <svg class="hills" viewBox="0 0 340 133" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#225747" stop-opacity="0"/>
+      <stop offset="1" stop-color="#87a980" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="field" x2=".2" y2="1">
+      <stop stop-color="#c4d999"/><stop offset="1" stop-color="#638c59"/>
+    </linearGradient>
+    <g id="sprig" fill="#103e32" stroke="#e0e8ac" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 94Q23 60 38 35" fill="none"/>
+      <path d="M32 46Q25 18 57 3Q55 35 32 46Z"/>
+      <path d="M25 61Q-1 55 0 22Q25 35 25 61Z"/>
+      <path d="M20 76Q39 44 71 56Q52 79 20 76Z"/>
+      <path d="M34 40L50 15M23 57L6 33M23 74L57 59" fill="none" opacity=".8"/>
+    </g>
+  </defs>
+  <path d="M0 0H340V133H0Z" fill="url(#haze)"/>
+  <circle cx="80" cy="43" r="16" fill="#f4c27b"/>
+  <g stroke="#ffdda0" stroke-width="1" fill="none" opacity=".64" stroke-linecap="round">
+    <path d="M19 42H55M43 45H71M99 35H125M112 38H141"/>
+    <path d="M141 22q4-2 7 2q2-5 7-5M161 14q3-2 5 1q1-3 5-4"/>
+  </g>
+  <path fill="#477767" d="M0 52L18 49L33 53L56 47L85 57L97 53L110 54L155 36L167 39L181 35L215 48L269 35L310 44L340 30V133H0Z"/>
+  <path fill="#316554" d="M0 40Q24 39 56 60Q72 68 113 58T172 57Q216 70 268 49T340 37V133H0Z"/>
+  <path fill="#68916e" d="M0 74Q41 54 97 72T205 76Q301 43 340 48V133H0Z"/>
+  <path fill="#234f3d" d="M0 67Q51 52 109 70T184 90Q274 55 340 51V133H0Z"/>
+  <path fill="#81a66c" d="M0 59Q84 69 193 133H0Z"/>
+  <g fill="none" stroke="#224f3d" stroke-width="2.2">
+    <path d="M0 64Q80 74 177 133"/>
+    <path d="M0 71Q73 80 161 133"/>
+    <path d="M0 78Q66 86 145 133"/>
+    <path d="M0 85Q59 92 129 133"/>
+    <path d="M0 92Q52 98 113 133"/>
+    <path d="M0 99Q45 104 97 133"/>
+    <path d="M0 106Q38 110 81 133"/>
+    <path d="M0 113Q31 116 65 133"/>
+    <path d="M0 120Q24 122 49 133"/>
+    <path d="M0 127Q17 128 33 133"/>
+    <path d="M0 134Q10 134 17 133"/>
+  </g>
+  <path fill="url(#field)" d="M30 133Q87 66 340 69V133Z"/>
+  <g fill="none" stroke="#214f3e" stroke-width="2.25">
+    <path d="M35 135Q88 69 342 73"/>
+    <path d="M58 135Q109 73.8 342 77.8"/>
+    <path d="M81 135Q130 78.6 342 82.6"/>
+    <path d="M104 135Q151 83.4 342 87.4"/>
+    <path d="M127 135Q172 88.2 342 92.2"/>
+    <path d="M150 135Q193 93 342 97"/>
+    <path d="M173 135Q214 97.8 342 101.8"/>
+    <path d="M196 135Q235 102.6 342 106.6"/>
+    <path d="M219 135Q256 107.4 342 111.4"/>
+    <path d="M242 135Q277 112.1 342 116.1"/>
+    <path d="M265 135Q298 117 342 121"/>
+    <path d="M288 135Q319 121.8 342 125.8"/>
+    <path d="M311 135Q340 126.6 342 130.6"/>
+  </g>
+  <use href="#sprig" transform="translate(240 5) rotate(6 25 79)"/>
+</svg>
+    </aside>
+  </div>
+  <section class="panel tablePanel" aria-labelledby="history">
+    <div class="toolbar">
+      <h2 id="history">成交日历 <small id="count"></small></h2>
+      <button id="download"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导出 CSV</button>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="行情明细，窄屏可左右滚动">
+      <table>
+        <thead><tr><th scope="col">日期</th><th scope="col">开盘</th><th scope="col">最高</th><th scope="col">最低</th><th scope="col">收盘</th><th scope="col">日涨跌幅</th><th scope="col">5 日均价</th><th scope="col">成交量 / 公斤</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </div>
+  </section>
+  <footer><span>虚构茶市，价格与成交量均为合成数据。</span><span>离线样本</span></footer>
+  <div id="announcement" role="status" class="sr"></div>
+</main>
+<dialog id="rules" aria-labelledby="ruleTitle">
+  <h2 id="ruleTitle">计算口径</h2>
+  <p><span id="rangeText"></span>，从截至日倒数日历天数。茶品卡显示区间内最后一笔收盘和相对前一成交日的日涨跌幅。</p>
+  <p><b>区间涨跌幅</b>用末笔收盘和区间内首笔开盘计算。<b>日涨跌幅</b>用当日收盘和上一成交日收盘计算。上一成交日可能在显示区间之外。</p>
+  <p><b>5 日均线</b>为当日和之前四个成交日的收盘均值，不足五笔留空。休市日价格、均价和涨跌幅留空，成交量为零。休市处不连线。</p>
+  <p><b>日 K</b> 实体为开盘至收盘，细线为最低至最高。蜡烛和成交量柱以朱红表示收盘高于开盘，松绿表示低于，平盘用灰色。价格单位为元 / 公斤。</p>
+  <form method="dialog"><button>知道了</button></form>
+</dialog>
+<script type="application/json" id="dataset">{"market":"岭上茶市","currency":"CNY","unit":"公斤","first":"2026-10-01","last":"2026-10-28","instruments":[{"code":"LG","name":"岚谷青茶","lot":"春采 · 一级","rows":[{"date":"2026-10-01","open":12730,"high":12840,"low":12700,"close":12800,"kg":990},{"date":"2026-10-02","open":12850,"high":13050,"low":12770,"close":12900,"kg":1810},{"date":"2026-10-03","open":12890,"high":13010,"low":12630,"close":12760,"kg":1368},{"date":"2026-10-04","open":12820,"high":12910,"low":12550,"close":12620,"kg":1200},{"date":"2026-10-05","open":12620,"high":12810,"low":12500,"close":12750,"kg":1306},{"date":"2026-10-06","open":12690,"high":13130,"low":12630,"close":12960,"kg":1686},{"date":"2026-10-07","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-08","open":12910,"high":13020,"low":12750,"close":12800,"kg":1732},{"date":"2026-10-09","open":12820,"high":12980,"low":12720,"close":12900,"kg":1398},{"date":"2026-10-10","open":12860,"high":13080,"low":12820,"close":13030,"kg":1338},{"date":"2026-10-11","open":13060,"high":13270,"low":12970,"close":13110,"kg":1552},{"date":"2026-10-12","open":13080,"high":13210,"low":12940,"close":12970,"kg":504},{"date":"2026-10-13","open":13010,"high":13110,"low":12800,"close":12880,"kg":1266},{"date":"2026-10-14","open":12860,"high":12980,"low":12730,"close":12910,"kg":766},{"date":"2026-10-15","open":12960,"high":13060,"low":12890,"close":13020,"kg":540},{"date":"2026-10-16","open":13010,"high":13160,"low":12810,"close":12930,"kg":588},{"date":"2026-10-17","open":12990,"high":13190,"low":12930,"close":13070,"kg":910},{"date":"2026-10-18","open":13070,"high":13270,"low":12960,"close":13180,"kg":1506},{"date":"2026-10-19","open":13120,"high":13280,"low":13070,"close":13220,"kg":840},{"date":"2026-10-20","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-21","open":13170,"high":13310,"low":13060,"close":13100,"kg":1866},{"date":"2026-10-22","open":13120,"high":13300,"low":13030,"close":13190,"kg":486},{"date":"2026-10-23","open":13080,"high":13160,"low":13050,"close":13080,"kg":916},{"date":"2026-10-24","open":13110,"high":13250,"low":13030,"close":13200,"kg":1620},{"date":"2026-10-25","open":13170,"high":13600,"low":13040,"close":13440,"kg":1062},{"date":"2026-10-26","open":13480,"high":13660,"low":13410,"close":13530,"kg":778},{"date":"2026-10-27","open":13510,"high":13610,"low":13300,"close":13420,"kg":768},{"date":"2026-10-28","open":13470,"high":13670,"low":13410,"close":13600,"kg":1032}]},{"code":"TH","name":"炭焙乌龙","lot":"秋采 · 特级","rows":[{"date":"2026-10-01","open":16530,"high":16580,"low":16390,"close":16430,"kg":810},{"date":"2026-10-02","open":16400,"high":16560,"low":16310,"close":16400,"kg":1969},{"date":"2026-10-03","open":16440,"high":16570,"low":16090,"close":16120,"kg":1866},{"date":"2026-10-04","open":16100,"high":16210,"low":16020,"close":16110,"kg":501},{"date":"2026-10-05","open":16160,"high":16230,"low":15970,"close":16100,"kg":946},{"date":"2026-10-06","open":16090,"high":16290,"low":16020,"close":16250,"kg":1665},{"date":"2026-10-07","open":16310,"high":16460,"low":16180,"close":16300,"kg":1122},{"date":"2026-10-08","open":16300,"high":16570,"low":16240,"close":16450,"kg":853},{"date":"2026-10-09","open":16390,"high":16560,"low":16280,"close":16470,"kg":858},{"date":"2026-10-10","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-11","open":16420,"high":16590,"low":16210,"close":16310,"kg":1690},{"date":"2026-10-12","open":16330,"high":16630,"low":16290,"close":16490,"kg":981},{"date":"2026-10-13","open":16450,"high":16850,"low":16360,"close":16740,"kg":546},{"date":"2026-10-14","open":16770,"high":16930,"low":16740,"close":16850,"kg":1921},{"date":"2026-10-15","open":16820,"high":16960,"low":16740,"close":16910,"kg":498},{"date":"2026-10-16","open":16950,"high":17110,"low":16710,"close":16840,"kg":885},{"date":"2026-10-17","open":16820,"high":16950,"low":16470,"close":16540,"kg":1546},{"date":"2026-10-18","open":16590,"high":16740,"low":16470,"close":16640,"kg":945},{"date":"2026-10-19","open":16630,"high":16700,"low":16260,"close":16320,"kg":618},{"date":"2026-10-20","open":16380,"high":16500,"low":16270,"close":16460,"kg":565},{"date":"2026-10-21","open":16460,"high":16610,"low":16360,"close":16410,"kg":786},{"date":"2026-10-22","open":16350,"high":16470,"low":16220,"close":16320,"kg":1281},{"date":"2026-10-23","open":16330,"high":16420,"low":16250,"close":16290,"kg":514},{"date":"2026-10-24","open":16240,"high":16300,"low":16010,"close":16100,"kg":1557},{"date":"2026-10-25","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-26","open":16060,"high":16200,"low":15920,"close":16000,"kg":1393},{"date":"2026-10-27","open":16030,"high":16260,"low":15900,"close":16150,"kg":1722},{"date":"2026-10-28","open":16120,"high":16200,"low":16000,"close":16070,"kg":789}]},{"code":"YQ","name":"月泉白茶","lot":"春采 · 二级","rows":[{"date":"2026-10-01","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-02","open":9050,"high":9370,"low":8950,"close":9200,"kg":592},{"date":"2026-10-03","open":9160,"high":9640,"low":9120,"close":9500,"kg":828},{"date":"2026-10-04","open":9530,"high":9640,"low":9340,"close":9430,"kg":1338},{"date":"2026-10-05","open":9400,"high":9480,"low":9260,"close":9290,"kg":586},{"date":"2026-10-06","open":9330,"high":9380,"low":9170,"close":9250,"kg":1644},{"date":"2026-10-07","open":9230,"high":9610,"low":9100,"close":9450,"kg":1440},{"date":"2026-10-08","open":9500,"high":9780,"low":9430,"close":9650,"kg":1510},{"date":"2026-10-09","open":9640,"high":9740,"low":9420,"close":9540,"kg":1854},{"date":"2026-10-10","open":9600,"high":9750,"low":9540,"close":9680,"kg":936},{"date":"2026-10-11","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-12","open":9620,"high":9870,"low":9570,"close":9720,"kg":1458},{"date":"2026-10-13","open":9730,"high":9860,"low":9630,"close":9740,"kg":1362},{"date":"2026-10-14","open":9690,"high":9780,"low":9640,"close":9680,"kg":1540},{"date":"2026-10-15","open":9700,"high":9800,"low":9610,"close":9740,"kg":456},{"date":"2026-10-16","open":9700,"high":10070,"low":9670,"close":9900,"kg":1182},{"date":"2026-10-17","open":9930,"high":10070,"low":9810,"close":9890,"kg":646},{"date":"2026-10-18","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-19","open":9930,"high":10010,"low":9820,"close":9890,"kg":1932},{"date":"2026-10-20","open":9870,"high":9980,"low":9750,"close":9930,"kg":682},{"date":"2026-10-21","open":9980,"high":10140,"low":9760,"close":9820,"kg":1242},{"date":"2026-10-22","open":null,"high":null,"low":null,"close":null,"kg":0},{"date":"2026-10-23","open":9880,"high":9980,"low":9620,"close":9670,"kg":1648},{"date":"2026-10-24","open":9670,"high":9740,"low":9480,"close":9580,"kg":1494},{"date":"2026-10-25","open":9520,"high":9560,"low":9420,"close":9460,"kg":1614},{"date":"2026-10-26","open":9470,"high":9700,"low":9380,"close":9550,"kg":472},{"date":"2026-10-27","open":9500,"high":9880,"low":9470,"close":9760,"kg":1140},{"date":"2026-10-28","open":null,"high":null,"low":null,"close":null,"kg":0}]}]}</script>
+<script src="market.js"></script>
+</body>
+</html>
