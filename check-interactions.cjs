@@ -31,7 +31,12 @@ async function run() {
   const browser = await chromium.launch({
     channel: 'msedge',
     headless: true,
-    args: ['--disable-background-networking', '--disable-extensions', '--no-first-run', '--disable-sync'],
+    args: [
+      '--disable-background-networking',
+      '--disable-extensions',
+      '--no-first-run',
+      '--disable-sync',
+    ],
   })
   report.engine = browser.version()
   try {
@@ -105,7 +110,9 @@ async function run() {
       assert.equal(c.date, d.date)
       assert.equal(c.color, d.open === d.close ? '#73817b' : d.open < d.close ? '#b64b2d' : '#08765a')
       assert(
-        c.error < 0.01 && Math.abs(c.wick[0] - y(d.high)) < 0.01 && Math.abs(c.wick[1] - y(d.low)) < 0.01
+        c.error < 0.01 &&
+          Math.abs(c.wick[0] - y(d.high)) < 0.01 &&
+          Math.abs(c.wick[1] - y(d.low)) < 0.01
       )
       assert(
         Math.abs(c.body[0] - y(Math.max(d.open, d.close))) < 1 &&
@@ -329,12 +336,50 @@ async function run() {
       await t.locator('[data-len="14"]').tap()
       await t.locator('#chart .vol').nth(3).tap()
       assert.equal(await t.locator('#date').innerText(), '2026.10.18')
+      assert.equal(await t.locator('#cursor .detail').textContent(), '1,506 公斤')
       await t.locator('#chart .holiday').tap()
       assert.equal(await t.locator('#date').innerText(), '2026.10.20')
+      assert.equal(await t.locator('#cursor .detail').textContent(), '前收 132.20')
       assert((await t.locator('#pin').innerText()).includes('已锁定'))
       await t.locator('#next').tap()
       assert.equal(await t.locator('#price').innerText(), '¥ 131.00')
       await t.locator('#reset').tap()
+      const columns = () =>
+        t.locator('#ledger').evaluate((el) => {
+          const headers = [...el.querySelectorAll('th')]
+          const left = headers[0].getBoundingClientRect().right
+          const right = el.getBoundingClientRect().right
+          return headers
+            .slice(1)
+            .filter((cell) => {
+              const b = cell.getBoundingClientRect()
+              return b.left >= left - 1 && b.right <= right + 1
+            })
+            .map((cell) => cell.cellIndex)
+        })
+      const primaryColumns = [1, 2, 3, 4],
+        otherColumns = [4, 5, 6, 7]
+      assert.deepEqual(await columns(), primaryColumns)
+      assert(await t.locator('#scrollPrev').isDisabled())
+      await t.locator('#scrollNext').tap()
+      assert.deepEqual(await columns(), otherColumns)
+      assert(await t.locator('#scrollNext').isDisabled())
+      await t.locator('#scrollPrev').tap()
+      assert.deepEqual(await columns(), primaryColumns)
+      await t.locator('#ledger').focus()
+      await t.keyboard.press('ArrowRight')
+      assert.deepEqual(await columns(), otherColumns)
+      await t.keyboard.press('ArrowLeft')
+      assert.deepEqual(await columns(), primaryColumns)
+      const smallButtons = await t.locator('button').evaluateAll((btns) =>
+        btns
+          .filter((b) => {
+            const r = b.getBoundingClientRect()
+            return r.width && (r.width < 43.9 || r.height < 43.9)
+          })
+          .map((b) => b.id || b.textContent)
+      )
+      assert.deepEqual(smallButtons, [])
       const sticky = await t.locator('.scroll').evaluate((el) => {
         const cell = el.querySelector('td'),
           initial = cell.getBoundingClientRect().left
@@ -350,11 +395,25 @@ async function run() {
       })
       assert(sticky)
       assert.equal(await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
-      report.touch.push({ width, emulated: true, sticky })
+      report.touch.push({
+        width,
+        emulated: true,
+        sticky,
+        primaryColumns,
+        otherColumns,
+        minimumButtonSize: 44,
+      })
       await ctx.close()
     }
     assert.deepEqual(report.errors, [])
     assert.deepEqual(report.external, [])
+    report.checks.push(
+      'Touch detail shows volume or previous close, 44px controls, visible columns and button/keyboard paging'
+    )
+    fs.writeFileSync(
+      path.join(__dirname, 'interaction-report.json'),
+      JSON.stringify(report, null, 2) + '\n'
+    )
     console.log('PASS', JSON.stringify(report))
   } finally {
     await browser.close()

@@ -26,12 +26,38 @@
     {
       "width": 320,
       "emulated": true,
-      "sticky": true
+      "sticky": true,
+      "primaryColumns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "otherColumns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "minimumButtonSize": 44
     },
     {
       "width": 390,
       "emulated": true,
-      "sticky": true
+      "sticky": true,
+      "primaryColumns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "otherColumns": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "minimumButtonSize": 44
     }
   ],
   "checks": [
@@ -40,7 +66,8 @@
     "F1/F5/Q5/Q6/Q7 switch windows, closed endpoints, keyboard bounds, reset",
     "Q3/Q4/F4/F6 quote panel, calendar, trading history and dialog",
     "F3 hover, click-to-lock, pointer exit and reset",
-    "V2/V3 desktop and responsive boundary checks, 3 windows per width"
+    "V2/V3 desktop and responsive boundary checks, 3 windows per width",
+    "Touch detail shows volume or previous close, 44px controls, visible columns and button/keyboard paging"
   ],
   "engine": "159.0.4402.78",
   "activity": {
