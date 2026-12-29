@@ -65,8 +65,17 @@ const { chromium } = require('playwright'),
         JSON.parse(await p.locator('#dataset').textContent()),
         JSON.parse(fs.readFileSync('quotes.json'))
       )
-      if (w === 1440 || w === 390)
-        await p.screenshot({ path: w === 1440 ? 'preview.png' : 'mobile.png', fullPage: w !== 1440 })
+      if (w === 1440 || w === 390) {
+        await p.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all(Array.from(document.images, (image) => image.decode()))
+        })
+        await p.screenshot({
+          path: w === 1440 ? 'preview.png' : 'mobile.png',
+          fullPage: w !== 1440,
+          animations: 'disabled',
+        })
+      }
       out.views.push(w)
       await click('#kline')
       await click('#average')
